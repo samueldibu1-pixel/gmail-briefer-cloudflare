@@ -1,0 +1,50 @@
+# Cloudflare Pages + Workers configuration for Gmail Briefer
+
+name = "gmail-briefer"
+type = "javascript"
+account_id = ""  # Set via environment variable or wrangler login
+workers_dev = true
+route = ""
+zone_id = ""
+
+# Environment variables
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[env.development]
+vars = { ENVIRONMENT = "development" }
+
+# D1 Database binding (optional - use external PostgreSQL if preferred)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "gmail-briefer"
+# database_id = ""
+
+# R2 bucket binding for file storage
+# [[r2_buckets]]
+# binding = "R2_BUCKET"
+# bucket_name = "gmail-briefer"
+
+# KV namespace binding for caching (optional)
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = ""
+
+# Triggers for scheduled jobs
+# [triggers]
+# crons = ["0 */15 * * * *"]  # Every 15 minutes
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "./"
+watch_paths = ["src/**/*.ts", "src/**/*.tsx"]
+
+# Routes
+[[routes]]
+pattern = "example.com/*"
+zone_name = "example.com"
+
+# Observability
+[observability]
+enabled = true
